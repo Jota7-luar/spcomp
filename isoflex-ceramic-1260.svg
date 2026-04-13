@@ -1,0 +1,16 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="44" fill="#EEF4F5"/>
+  <rect x="82" y="92" width="1036" height="716" rx="36" fill="url(#a)"/>
+  <rect x="150" y="190" width="900" height="520" rx="26" fill="#F8FBFC"/>
+  <path d="M246 578L420 302H978L804 578H246Z" fill="#245B73"/>
+  <path d="M214 642L388 366H946L772 642H214Z" fill="#C7D7E0"/>
+  <text x="116" y="146" fill="#16324F" font-size="44" font-family="Verdana, sans-serif" font-weight="700">IsoFlex Ceramic 1260</text>
+  <text x="218" y="254" fill="#16324F" font-size="40" font-family="Verdana, sans-serif" font-weight="700">Manta isolante</text>
+  <text x="274" y="530" fill="#FFFFFF" font-size="72" font-family="Verdana, sans-serif" font-weight="700">1260 C</text>
+  <defs>
+    <linearGradient id="a" x1="82" y1="92" x2="1118" y2="808" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5EEF2"/>
+    </linearGradient>
+  </defs>
+</svg>

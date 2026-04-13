@@ -1,0 +1,11 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="44" fill="#EEF3F6"/>
+  <rect x="86" y="100" width="1028" height="700" rx="36" fill="#FFFFFF"/>
+  <rect x="190" y="220" width="820" height="460" rx="28" fill="#1A334B"/>
+  <rect x="268" y="290" width="664" height="320" rx="20" fill="#243F58"/>
+  <path d="M330 350H870" stroke="#AFC4D0" stroke-width="18" stroke-dasharray="18 18"/>
+  <path d="M330 450H870" stroke="#E3A273" stroke-width="18" stroke-dasharray="18 18"/>
+  <path d="M330 550H870" stroke="#AFC4D0" stroke-width="18" stroke-dasharray="18 18"/>
+  <text x="118" y="152" fill="#16324F" font-size="44" font-family="Verdana, sans-serif" font-weight="700">PressSeal Graphite G12</text>
+  <text x="310" y="260" fill="#FFFFFF" font-size="42" font-family="Verdana, sans-serif" font-weight="700">Gaxeta grafitada</text>
+</svg>

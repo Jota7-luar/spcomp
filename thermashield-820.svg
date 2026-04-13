@@ -1,0 +1,18 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="44" fill="#EEF3F6"/>
+  <rect x="96" y="110" width="1008" height="680" rx="36" fill="url(#a)"/>
+  <rect x="168" y="188" width="864" height="524" rx="26" fill="#10283F"/>
+  <rect x="220" y="240" width="760" height="180" rx="20" fill="#1D4960"/>
+  <rect x="220" y="452" width="370" height="206" rx="20" fill="#F2F6F8"/>
+  <rect x="610" y="452" width="370" height="206" rx="20" fill="#E8A06A"/>
+  <text x="220" y="120" fill="#16324F" font-size="44" font-family="Verdana, sans-serif" font-weight="700">ThermaShield 820</text>
+  <text x="253" y="349" fill="#F8FBFC" font-size="80" font-family="Verdana, sans-serif" font-weight="700">820 C</text>
+  <text x="253" y="552" fill="#16324F" font-size="34" font-family="Verdana, sans-serif" font-weight="700">Alta temperatura</text>
+  <text x="642" y="552" fill="#16324F" font-size="34" font-family="Verdana, sans-serif" font-weight="700">Vedacao premium</text>
+  <defs>
+    <linearGradient id="a" x1="96" y1="110" x2="1104" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDE8EE"/>
+    </linearGradient>
+  </defs>
+</svg>

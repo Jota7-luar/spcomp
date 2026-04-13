@@ -1,0 +1,14 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="44" fill="#F5F0E7"/>
+  <rect x="92" y="100" width="1016" height="700" rx="36" fill="#FFFFFF"/>
+  <circle cx="430" cy="450" r="168" fill="#16324F"/>
+  <circle cx="430" cy="450" r="92" fill="#FFFFFF"/>
+  <circle cx="430" cy="450" r="56" fill="#E3A273"/>
+  <rect x="650" y="250" width="300" height="110" rx="22" fill="#16324F"/>
+  <rect x="650" y="388" width="360" height="96" rx="22" fill="#245B73"/>
+  <rect x="650" y="510" width="260" height="96" rx="22" fill="#E8EEF1"/>
+  <text x="120" y="150" fill="#16324F" font-size="44" font-family="Verdana, sans-serif" font-weight="700">CompoGuard Viton VX</text>
+  <text x="702" y="322" fill="#FFFFFF" font-size="42" font-family="Verdana, sans-serif" font-weight="700">Viton</text>
+  <text x="702" y="446" fill="#FFFFFF" font-size="34" font-family="Verdana, sans-serif" font-weight="700">Quimico + calor</text>
+  <text x="702" y="568" fill="#16324F" font-size="34" font-family="Verdana, sans-serif" font-weight="700">Vedacao elastomerica</text>
+</svg>

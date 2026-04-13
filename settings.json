@@ -1,0 +1,9 @@
+{
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 800,
+  "files.hotExit": "onExitAndWindowClose",
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {},
+  "files.trimTrailingWhitespace": false,
+  "files.insertFinalNewline": false
+}

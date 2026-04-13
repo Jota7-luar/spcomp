@@ -1,0 +1,25 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="480" rx="36" fill="#0C0D11"/>
+  <rect x="26" y="26" width="588" height="428" rx="28" fill="url(#bg)" stroke="url(#stroke)" stroke-width="2"/>
+  <circle cx="314" cy="208" r="20" fill="#FF6A6A"/>
+  <g stroke="#F3F0F1" stroke-width="5" opacity="0.92">
+    <path d="M314 172C338 172 358 191 358 215C358 239 338 258 314 258"/>
+    <path d="M314 142C355 142 390 176 390 217C390 258 355 292 314 292"/>
+    <path d="M314 112C372 112 420 160 420 218C420 276 372 324 314 324"/>
+  </g>
+  <rect x="118" y="138" width="72" height="148" rx="18" fill="#1B1E27" stroke="#8A92A0" stroke-width="2"/>
+  <rect x="450" y="156" width="76" height="116" rx="18" fill="#1B1E27" stroke="#8A92A0" stroke-width="2"/>
+  <text x="60" y="374" fill="#F3F0F1" font-size="34" font-family="Arial, sans-serif" font-weight="700">Solucoes em RF</text>
+  <text x="60" y="410" fill="#AAB1BD" font-size="18" font-family="Arial, sans-serif">315 • 433 • 868 • 915 MHz</text>
+  <defs>
+    <linearGradient id="bg" x1="72" y1="42" x2="582" y2="434" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C1018"/>
+      <stop offset="0.44" stop-color="#14161C"/>
+      <stop offset="1" stop-color="#2D323C"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="50" y1="34" x2="592" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7C7C"/>
+      <stop offset="1" stop-color="#727987"/>
+    </linearGradient>
+  </defs>
+</svg>

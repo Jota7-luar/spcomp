@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SP COMP AI</title>
+    <style>
+      :root {
+        --bg: #08090b;
+        --surface: linear-gradient(145deg, rgba(38, 12, 16, 0.86), rgba(12, 13, 16, 0.94) 42%, rgba(27, 29, 34, 0.92) 100%);
+        --line: rgba(255, 92, 92, 0.22);
+        --ink: #f2f0f1;
+        --ocean: #ff5c5c;
+        --slate: #bbb1b5;
+        --mist: rgba(76, 18, 24, 0.7);
+        --sand: rgba(23, 24, 28, 0.88);
+        --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.46);
+        --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.34);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scrollbar-color: rgba(255, 92, 92, 0.72) rgba(12, 13, 16, 0.96);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at top left, rgba(255, 86, 86, 0.22), transparent 28%),
+          radial-gradient(circle at 78% 12%, rgba(193, 28, 44, 0.2), transparent 24%),
+          linear-gradient(180deg, #070709 0%, #111216 36%, #0b0c10 100%);
+        color: var(--ink);
+        font-family: Bahnschrift, Aptos, "Trebuchet MS", sans-serif;
+      }
+
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(12, 13, 16, 0.96);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, rgba(255, 104, 104, 0.88), rgba(151, 19, 35, 0.92));
+        border-radius: 999px;
+        border: 2px solid rgba(12, 13, 16, 0.96);
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, rgba(255, 128, 128, 0.94), rgba(177, 24, 41, 0.96));
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .shell {
+        width: min(1280px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .section-card {
+        background: linear-gradient(155deg, rgba(33, 11, 15, 0.9), rgba(13, 14, 18, 0.96) 48%, rgba(24, 26, 31, 0.94) 100%);
+        border: 1px solid rgba(255, 96, 96, 0.14);
+        box-shadow: var(--shadow-md);
+        backdrop-filter: blur(18px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(56, 15, 22, 0.78), rgba(18, 18, 21, 0.9));
+        padding: 8px 14px;
+        color: var(--ocean);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .hero-grid {
+        background-image: none;
+      }
+
+      .soft-input {
+        box-shadow:
+          0 0 0 1px rgba(255, 108, 108, 0.12),
+          0 14px 30px rgba(0, 0, 0, 0.28);
+      }
+
+      .header {
+        padding-top: 24px;
+      }
+
+      .header-inner {
+        border-radius: 26px;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .brand-home-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand-panel {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 14px;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 96, 96, 0.16);
+        background: linear-gradient(145deg, rgba(37, 11, 15, 0.92), rgba(14, 15, 19, 0.96));
+        box-shadow: var(--shadow-md);
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .brand-home-link:hover .brand-panel,
+      .brand-home-link:focus-visible .brand-panel {
+        transform: translateY(-1px);
+        border-color: rgba(255, 110, 110, 0.32);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+      }
+
+      .brand-home-link:focus-visible {
+        outline: none;
+      }
+
+      .brand-mark {
+        width: 66px;
+        height: 66px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 8px;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+        background: linear-gradient(145deg, rgba(244, 240, 241, 0.98), rgba(154, 158, 166, 0.96) 52%, rgba(93, 18, 29, 0.94) 100%);
+      }
+
+      .brand-mark img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transform: scale(1.08);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 66px;
+        gap: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav a,
+      .secondary-btn {
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(44, 13, 18, 0.82), rgba(18, 19, 24, 0.9));
+        color: var(--slate);
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 36px;
+        margin-top: 22px;
+        padding: 32px;
+        background: linear-gradient(155deg, rgba(33, 11, 15, 0.9), rgba(13, 14, 18, 0.96) 48%, rgba(24, 26, 31, 0.94) 100%);
+      }
+
+      .hero::after {
+        display: none;
+      }
+
+      .hero-grid-layout {
+        position: relative;
+        display: block;
+        max-width: 980px;
+        margin: 0 auto;
+        text-align: center;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        margin: 18px 0 0;
+        max-width: none;
+        font-size: clamp(32px, 4vw, 54px);
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+
+      .hero p.lead {
+        max-width: 720px;
+        margin: 18px auto 0;
+        font-size: 19px;
+        line-height: 1.8;
+        color: var(--slate);
+      }
+
+      .search-box {
+        display: flex;
+        gap: 12px;
+        border-radius: 28px;
+        padding: 12px;
+        margin: 28px auto 0;
+        max-width: 860px;
+        background: linear-gradient(145deg, rgba(32, 11, 15, 0.92), rgba(13, 14, 18, 0.96));
+        border: 1px solid rgba(255, 96, 96, 0.16);
+      }
+
+      .search-box input {
+        min-height: 58px;
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(16, 17, 20, 0.95), rgba(43, 12, 17, 0.86));
+        padding: 0 20px;
+        color: var(--ink);
+        outline: none;
+      }
+
+      .search-box button,
+      .primary-btn,
+      .secondary-btn,
+      .modal-close,
+      .related-links button,
+      .detail-related button {
+        cursor: pointer;
+      }
+
+      .search-box button,
+      .primary-btn {
+        min-height: 58px;
+        border-radius: 22px;
+        padding: 0 22px;
+        border: none;
+        background: linear-gradient(135deg, #ff6a6a, #b21629 46%, #3d040c 78%, #70747d 100%);
+        color: white;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .suggestions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 16px auto 0;
+        max-width: 860px;
+      }
+
+      .insights {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .insight-card {
+        border-radius: 28px;
+        padding: 24px;
+      }
+
+      .insight-card h3 {
+        margin: 0;
+        font-size: 24px;
+      }
+
+      .insight-card p {
+        margin: 14px 0 0;
+        color: var(--slate);
+        line-height: 1.8;
+      }
+
+      .catalog-section {
+        margin-top: 22px;
+        padding: 32px;
+        border-radius: 36px;
+      }
+
+      .results-head {
+        margin-top: 0;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: end;
+      }
+
+      .results-head h2 {
+        margin: 12px 0 0;
+        font-size: 36px;
+      }
+
+      .results-head p {
+        max-width: 520px;
+        margin: 0;
+        color: var(--slate);
+        line-height: 1.7;
+        font-size: 14px;
+      }
+
+      .results {
+        display: grid;
+        gap: 28px;
+        margin-top: 18px;
+        padding-bottom: 64px;
+      }
+
+      .catalog-section[hidden] {
+        display: none;
+      }
+
+      .empty-state {
+        margin-top: 24px;
+        border-radius: 30px;
+        padding: 44px 24px;
+        text-align: center;
+      }
+
+      .empty-state h2 {
+        margin: 16px 0 0;
+        font-size: 34px;
+      }
+
+      .empty-state p {
+        max-width: 700px;
+        margin: 16px auto 0;
+        color: var(--slate);
+        line-height: 1.8;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(6, 6, 8, 0.74);
+        backdrop-filter: blur(8px);
+        z-index: 50;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-card {
+        width: min(1240px, 100%);
+        max-height: calc(100vh - 48px);
+        overflow: auto;
+        border-radius: 34px;
+        padding: 28px;
+        background: linear-gradient(155deg, rgba(37, 12, 17, 0.96), rgba(11, 12, 16, 0.98) 50%, rgba(29, 31, 37, 0.96));
+        border: 1px solid rgba(255, 98, 98, 0.18);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .modal-close {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(56, 14, 19, 0.9), rgba(16, 17, 21, 0.96));
+        color: var(--ink);
+      }
+
+      .result-card {
+        border-radius: 30px;
+        padding: 30px;
+        overflow: hidden;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+
+      .image-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(53, 13, 18, 0.92), rgba(12, 13, 17, 0.98) 54%, rgba(44, 46, 52, 0.92));
+        padding: 14px;
+        align-self: start;
+      }
+
+      .catalog-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 18px;
+        display: block;
+        object-fit: cover;
+        background: rgba(15, 16, 20, 0.96);
+        border: 1px solid rgba(255, 112, 112, 0.12);
+      }
+
+      .badges-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .pill-main {
+        background: linear-gradient(145deg, rgba(77, 17, 24, 0.92), rgba(20, 21, 25, 0.94));
+        color: var(--ocean);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .pill-soft {
+        background: rgba(20, 22, 27, 0.9);
+        color: var(--slate);
+        border: 1px solid var(--line);
+      }
+
+      .product-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 18px;
+        margin-top: 16px;
+        background: rgba(10, 11, 14, 0.92);
+      }
+
+      .result-content {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .action-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .action-group .secondary-btn {
+        border: none;
+        background: linear-gradient(135deg, #ff6a6a, #b21629 46%, #3d040c 78%, #70747d 100%);
+        color: white;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .result-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .result-top h3 {
+        margin: 8px 0 0;
+        font-size: 38px;
+      }
+
+      .result-top p {
+        margin: 12px 0 0;
+        color: var(--slate);
+        line-height: 1.8;
+      }
+
+      .category {
+        color: var(--slate);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .spec-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .spec-block {
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(48, 13, 18, 0.8), rgba(17, 18, 23, 0.94));
+        padding: 20px;
+      }
+
+      .mini-title {
+        color: var(--slate);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .spec-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .spec-item {
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(22, 23, 28, 0.94), rgba(35, 12, 17, 0.82));
+        min-height: 92px;
+        padding: 14px 16px;
+      }
+
+      .spec-item strong,
+      .detail-spec strong {
+        display: block;
+        color: var(--slate);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .spec-item span,
+      .detail-spec span {
+        display: block;
+        margin-top: 8px;
+        font-weight: 700;
+      }
+
+      .tags-box,
+      .why-box {
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(30, 11, 15, 0.88), rgba(15, 16, 20, 0.96));
+        padding: 20px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .tag {
+        border-radius: 999px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .tag-light {
+        background: var(--mist);
+        color: var(--ink);
+      }
+
+      .tag-dark {
+        background: linear-gradient(135deg, #ff6262, #a01224 42%, #24262d 100%);
+        color: white;
+      }
+
+      .related-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .related-links button {
+        border: 1px solid rgba(255, 96, 96, 0.2);
+        background: linear-gradient(145deg, rgba(73, 16, 23, 0.48), rgba(19, 20, 24, 0.74));
+        color: var(--ocean);
+        border-radius: 999px;
+        padding: 10px 12px;
+      }
+
+      .why-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .why-box p {
+        margin: 0;
+        color: var(--slate);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .detail-hero {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .detail-image-panel,
+      .detail-section {
+        border-radius: 28px;
+        border: 1px solid var(--line);
+        background: linear-gradient(155deg, rgba(34, 11, 15, 0.9), rgba(13, 14, 18, 0.96) 50%, rgba(27, 29, 34, 0.92));
+      }
+
+      .detail-image-panel {
+        padding: 16px;
+        background: linear-gradient(145deg, rgba(55, 14, 20, 0.92), rgba(13, 14, 18, 0.98) 55%, rgba(43, 45, 52, 0.92));
+      }
+
+      .detail-image-panel .catalog-image {
+        min-height: 240px;
+      }
+
+      .detail-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+      }
+
+      .detail-content h2 {
+        margin: 14px 0 0;
+        font-size: 38px;
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+      }
+
+      .detail-content p {
+        margin: 14px 0 0;
+        color: var(--slate);
+        line-height: 1.85;
+      }
+
+      .detail-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+      }
+
+      .detail-stat {
+        border-radius: 22px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(24, 25, 30, 0.94), rgba(40, 12, 18, 0.84));
+        min-width: 0;
+      }
+
+      .detail-stat.primary {
+        background: linear-gradient(135deg, #ff6c6c, #b21529 44%, #2a2d34 100%);
+        color: white;
+      }
+
+      .detail-stat small {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        opacity: 0.78;
+      }
+
+      .detail-stat strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 24px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+
+      .detail-bottom {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 22px;
+      }
+
+      .detail-actions {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .detail-actions .secondary-btn {
+        border: none;
+        background: linear-gradient(135deg, #ff6a6a, #b21629 46%, #3d040c 78%, #70747d 100%);
+        color: white;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .detail-section {
+        padding: 24px;
+        min-width: 0;
+      }
+
+      .detail-specs {
+        margin-top: 14px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .detail-spec {
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(24, 25, 30, 0.94), rgba(40, 12, 18, 0.84));
+        padding: 16px;
+      }
+
+      .detail-chip-list {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .detail-filter-btn {
+        border: 1px solid rgba(255, 96, 96, 0.22);
+        background: linear-gradient(145deg, rgba(70, 16, 22, 0.5), rgba(19, 20, 24, 0.82));
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 12px 16px;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .detail-filter-btn:hover {
+        border-color: rgba(255, 120, 120, 0.38);
+      }
+
+      .detail-related {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .detail-related button {
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(70, 16, 22, 0.44), rgba(19, 20, 24, 0.76));
+        color: var(--ink);
+        border-radius: 18px;
+        padding: 14px 16px;
+        text-align: left;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 1100px) {
+        .hero-grid-layout,
+        .result-grid,
+        .spec-layout,
+        .detail-hero,
+        .detail-bottom {
+          grid-template-columns: 1fr;
+        }
+
+        .hero::after {
+          display: none;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .brand {
+          align-items: flex-start;
+        }
+
+        .brand-mark {
+          width: 60px;
+          height: 60px;
+          padding: 7px;
+        }
+
+        .brand-text {
+          min-height: 60px;
+        }
+
+        .brand-title {
+          font-size: 20px;
+        }
+
+        .insights,
+        .detail-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .search-box,
+        .results-head,
+        .result-top,
+        .why-box {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .spec-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero,
+        .modal-card {
+          padding: 20px;
+        }
+
+        .shell {
+          width: min(1280px, calc(100% - 24px));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell header">
+        <div class="panel header-inner">
+          <div class="brand">
+            <a class="brand-home-link" href="#topo" aria-label="Voltar para a página principal">
+              <div class="brand-panel">
+                <div class="brand-mark">
+                  <img src="https://spcomponentes.com.br/site/images/logo-SP-Black.png" alt="Logo SP COMP AI" />
+                </div>
+                <div class="brand-text">
+                  <div class="brand-title">SP COMP AI</div>
+                </div>
+              </div>
+            </a>
+          </div>
+        <nav class="nav">
+          <a id="nav-home" href="#topo">Busca inteligente</a>
+          <a id="nav-catalog" href="#catalogo">Catálogos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+      <section class="shell hero section-card hero-grid">
+        <div class="hero-grid-layout">
+          <div>
+            <span class="eyebrow">Busca inteligente B2B</span>
+            <h1>Busca inteligente de componentes.</h1>
+            <p class="lead">
+              A SP COMP AI conecta linguagem natural, busca por intenção e
+              organização técnica em uma experiência comercial direta e
+              profissional.
+            </p>
+            <form id="search-form" class="search-box soft-input">
+              <input id="search-input" type="text" placeholder="Ex.: microcontrolador, RF 433 MHz ou relé" />
+              <button type="submit">Buscar Produtos</button>
+            </form>
+            <div id="suggestions" class="suggestions"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="shell catalog-section section-card" id="catalogo" hidden>
+        <div class="results-head">
+          <div>
+            <span class="eyebrow">Catálogos</span>
+            <h2>Catálogos SP Comp</h2>
+          </div>
+        </div>
+
+        <div id="empty-state" class="section-card empty-state" hidden>
+          <span class="eyebrow">Nenhum catálogo encontrado</span>
+          <h2>Nenhuma linha aderente para esta busca</h2>
+          <p>
+            Tente pesquisar por tecnologia, aplicação ou tipo de componente.
+            Exemplo: microcontrolador, circuito integrado digital, RF 433 MHz ou relé.
+          </p>
+        </div>
+
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <div id="product-modal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-top">
+          <span class="eyebrow">Detalhe do catálogo</span>
+          <button id="close-modal" class="modal-close" type="button">X</button>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: "cat-001",
+          slug: "ci-microcontrolador",
+          name: "CI Microcontrolador",
+          category: "Microcontroladores",
+          description: "Linha de circuitos integrados programáveis para executar diversas funções com ganho de espaço, agilidade e integração entre hardware e software.",
+          materials: ["hardware + software", "sistemas embarcados", "integração em chip"],
+          characteristics: ["programável", "otimização de espaço", "agilidade operacional", "uso versátil"],
+          applications: ["automação industrial", "robótica", "mecatrônica", "metrologia"],
+          industries: ["eletrônica", "indústria", "automação"],
+          intentTags: ["microcontrolador", "embarcados", "automação"],
+          image: "public/catalogs/ci-microcontrolador.svg",
+          specs: [
+            { label: "Linha", value: "Microcontroladores" },
+            { label: "Destaque", value: "Programável para diversas funções" },
+            { label: "Benefício", value: "Otimização do espaço físico" },
+            { label: "Foco", value: "Sistemas embarcados" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/site/ci-microcontrolador.html",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-002",
+          slug: "solucoes-rf",
+          name: "Soluções em RF",
+          category: "Radiofrequência",
+          description: "Catálogo voltado à comunicação sem fio, automação e módulos receptores com faixas amplamente utilizadas em projetos eletrônicos.",
+          materials: ["315 MHz", "433 MHz", "868 MHz", "915 MHz"],
+          characteristics: ["transmissão de longa distância", "automação residencial", "comunicação sem fio", "integração RF"],
+          applications: ["controles remotos", "telemetria", "automação residencial", "sistemas sem fio"],
+          industries: ["IoT", "segurança", "automação"],
+          intentTags: ["rf", "433 mhz", "sem fio"],
+          image: "public/catalogs/solucoes-rf.svg",
+          specs: [
+            { label: "Linha", value: "Soluções em RF" },
+            { label: "Módulos", value: "Receptores 315/433/868/915 MHz" },
+            { label: "Destaque", value: "Transmissão de longa distância" },
+            { label: "Uso", value: "Projetos de comunicação sem fio" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-003",
+          slug: "sensores",
+          name: "Sensores",
+          category: "Novas Tecnologias",
+          description: "Linha especializada em sensores para projetos de monitoramento, leitura e integração eletrônica, posicionada dentro das novas tecnologias atendidas pela SP Comp.",
+          materials: ["sensoriamento", "monitoramento", "integração eletrônica"],
+          characteristics: ["detecção", "leitura de sinais", "apoio à automação", "novas tecnologias"],
+          applications: ["monitoramento", "automação", "projetos eletrônicos", "soluções embarcadas"],
+          industries: ["IoT", "automação", "eletrônica"],
+          intentTags: ["sensores", "monitoramento", "detecção"],
+          image: "public/catalogs/sensores.svg",
+          specs: [
+            { label: "Linha", value: "Sensores" },
+            { label: "Contexto", value: "Novas tecnologias" },
+            { label: "Aplicação", value: "Monitoramento e leitura" },
+            { label: "Cobertura", value: "Projetos eletrônicos e automação" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-004",
+          slug: "ci-controle-remoto",
+          name: "CI para Controle Remoto",
+          category: "Circuitos Integrados",
+          description: "Linha de circuito integrado direcionada a comandos remotos e interfaces de acionamento, com foco em resposta confiável e integração com módulos de controle.",
+          materials: ["controle remoto", "acionamento", "integração eletrônica"],
+          characteristics: ["controle de sinais", "resposta confiável", "integração compacta", "uso dedicado"],
+          applications: ["controles remotos", "acionamentos", "interfaces de comando", "eletrônica embarcada"],
+          industries: ["consumo", "automação", "eletrônica"],
+          intentTags: ["controle remoto", "comando", "circuito integrado"],
+          image: "public/catalogs/ci-controle-remoto.svg",
+          specs: [
+            { label: "Linha", value: "CI para controle remoto" },
+            { label: "Foco", value: "Comando e acionamento" },
+            { label: "Aplicação", value: "Interfaces de controle" },
+            { label: "Perfil", value: "Integração compacta" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/site/ci-para-controle-remoto.html",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-005",
+          slug: "circuito-integrado-digital",
+          name: "Circuito Integrado Digital",
+          category: "Lógica Digital",
+          description: "Linha de componentes para processamento lógico e função digital em placas e equipamentos eletrônicos, com foco em estabilidade e integração.",
+          materials: ["lógica digital", "processamento", "integração em placa"],
+          characteristics: ["estabilidade", "função lógica", "uso em hardware", "integração digital"],
+          applications: ["placas eletrônicas", "equipamentos digitais", "controles", "sistemas embarcados"],
+          industries: ["eletrônica", "automação", "indústria"],
+          intentTags: ["digital", "lógica", "circuito integrado"],
+          image: "public/catalogs/circuito-integrado-digital.svg",
+          specs: [
+            { label: "Linha", value: "Circuito integrado digital" },
+            { label: "Foco", value: "Processamento e lógica" },
+            { label: "Aplicação", value: "Placas e sistemas digitais" },
+            { label: "Perfil", value: "Integração eletrônica" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/site/circuito-integrado-digital.html",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-006",
+          slug: "ci-amplificador-audio",
+          name: "CI para Amplificador de Áudio",
+          category: "Áudio",
+          description: "Linha de circuitos integrados para amplificação de áudio, indicada para projetos que exigem desempenho, estabilidade e integração compacta.",
+          materials: ["áudio", "amplificação", "integração compacta"],
+          characteristics: ["estabilidade", "ganho de áudio", "uso dedicado", "desempenho eletrônico"],
+          applications: ["amplificadores", "equipamentos de áudio", "placas eletrônicas", "projetos embarcados"],
+          industries: ["áudio", "eletrônica", "consumo"],
+          intentTags: ["áudio", "amplificador", "circuito integrado"],
+          image: "public/catalogs/ci-amplificador-audio.svg",
+          specs: [
+            { label: "Linha", value: "CI para amplificador de áudio" },
+            { label: "Foco", value: "Amplificação de sinal" },
+            { label: "Aplicação", value: "Projetos e placas de áudio" },
+            { label: "Perfil", value: "Integração dedicada" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/site/circuito-integrado-para-amplificador-de-audio.html",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-007",
+          slug: "rele-miniatura-potencia",
+          name: "Relé Miniatura de Potência",
+          category: "Relés",
+          description: "Linha de relés compactos para comutação e acionamento em placas e sistemas eletrônicos, com aplicação ampla em montagens e automação.",
+          materials: ["comutação", "acionamento", "formato compacto"],
+          characteristics: ["potência", "miniaturização", "confiabilidade", "uso em montagem eletrônica"],
+          applications: ["placas eletrônicas", "acionamentos", "automação", "equipamentos eletrônicos"],
+          industries: ["indústria", "automação", "eletrônica"],
+          intentTags: ["relé", "potência", "acionamento"],
+          image: "public/catalogs/rele-miniatura-potencia.svg",
+          specs: [
+            { label: "Linha", value: "Relé miniatura de potência" },
+            { label: "Foco", value: "Comutação e acionamento" },
+            { label: "Aplicação", value: "Placas e equipamentos" },
+            { label: "Perfil", value: "Compacto e funcional" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/site/rele-miniatura-de-potencia.html",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        },
+        {
+          id: "cat-008",
+          slug: "placa-circuito-impresso",
+          name: "Placa de Circuito Impresso",
+          category: "PCI",
+          description: "Linha relacionada a placas de circuito impresso para aplicações eletrônicas diversas, incluindo formatos simples e integração com outros componentes.",
+          materials: ["fibra", "plástico", "material condutivo"],
+          characteristics: ["base para montagem", "uso diversificado", "integração de componentes", "estrutura eletrônica"],
+          applications: ["chuveiros", "sistemas de segurança", "computadores", "projetos eletrônicos"],
+          industries: ["eletrônica", "segurança", "informática"],
+          intentTags: ["placa", "pci", "circuito impresso"],
+          image: "public/catalogs/placa-circuito-impresso.svg",
+          specs: [
+            { label: "Linha", value: "Placa de circuito impresso" },
+            { label: "Tipo", value: "Simples e outras variações" },
+            { label: "Aplicação", value: "Montagem e integração eletrônica" },
+            { label: "Uso", value: "Projetos elétricos e eletrônicos" }
+          ],
+          sourceUrl: "https://www.spcomponentes.com.br/placa-circuito-impresso-simples.html",
+          catalogUrl: "https://www.calameo.com/read/006528435e5fe2476416d"
+        }
+      ];
+
+      const resultsElement = document.getElementById("results");
+      const emptyStateElement = document.getElementById("empty-state");
+      const searchForm = document.getElementById("search-form");
+      const searchInput = document.getElementById("search-input");
+      const suggestionsElement = document.getElementById("suggestions");
+      const catalogSection = document.getElementById("catalogo");
+      const navCatalogButton = document.getElementById("nav-catalog");
+      const navHomeButton = document.getElementById("nav-home");
+      const brandHomeButton = document.querySelector(".brand-home-link");
+      const modalElement = document.getElementById("product-modal");
+      const modalContentElement = document.getElementById("modal-content");
+      const closeModalButton = document.getElementById("close-modal");
+      const productsById = new Map(products.map((product) => [product.id, product]));
+      const suggestionQueries = [
+        { label: "Microcontrolador", query: "microcontrolador", matchIds: ["cat-001"] },
+        { label: "RF 433 MHz", query: "rf 433 mhz", matchIds: ["cat-002"] },
+        { label: "Controle remoto", query: "controle remoto", matchIds: ["cat-004"] },
+        { label: "CI digital", query: "circuito integrado digital", matchIds: ["cat-005"] },
+        { label: "Relé miniatura", query: "relé miniatura", matchIds: ["cat-007"] }
+      ];
+
+      function normalizeText(value) {
+        return (value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function buildSearchableText(product) {
+        return normalizeText([
+          product.name,
+          product.category,
+          product.description,
+          ...product.materials,
+          ...product.characteristics,
+          ...product.applications,
+          ...product.industries,
+          ...product.intentTags
+        ].join(" "));
+      }
+
+      function scoreProduct(product, query) {
+        const normalizedQuery = normalizeText(query);
+        if (!normalizedQuery) {
+          return 1;
+        }
+
+        const searchableText = buildSearchableText(product);
+        const normalizedName = normalizeText(product.name);
+        const normalizedCategory = normalizeText(product.category);
+        const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+        let score = 0;
+
+        if (normalizedName.includes(normalizedQuery)) {
+          score += 12;
+        }
+
+        if (normalizedCategory.includes(normalizedQuery)) {
+          score += 8;
+        }
+
+        if (searchableText.includes(normalizedQuery)) {
+          score += 6;
+        }
+
+        tokens.forEach((token) => {
+          if (normalizedName.includes(token)) {
+            score += 5;
+          }
+
+          if (normalizedCategory.includes(token)) {
+            score += 3;
+          }
+
+          if (searchableText.includes(token)) {
+            score += 2;
+          }
+        });
+
+        return score;
+      }
+
+      function getFilteredProducts(query) {
+        const normalizedQuery = normalizeText(query);
+
+        if (!normalizedQuery) {
+          return products.slice();
+        }
+
+        return products
+          .map((product) => ({ product, score: scoreProduct(product, normalizedQuery) }))
+          .filter((entry) => entry.score > 0)
+          .sort((left, right) => right.score - left.score)
+          .map((entry) => entry.product);
+      }
+
+      function getProductsByIds(ids) {
+        return ids
+          .map((id) => productsById.get(id))
+          .filter(Boolean);
+      }
+
+      function toTitleCase(value) {
+        return (value || "")
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
+      }
+
+      function buildSpecsMarkup(specs) {
+        return specs
+          .map((spec) => `
+            <div class="spec-item">
+              <strong>${spec.label}</strong>
+              <span>${spec.value}</span>
+            </div>
+          `)
+          .join("");
+      }
+
+      function buildDetailSpecsMarkup(specs) {
+        return specs
+          .map((spec) => `
+            <div class="detail-spec">
+              <strong>${spec.label}</strong>
+              <span>${spec.value}</span>
+            </div>
+          `)
+          .join("");
+      }
+
+      function buildTagMarkup(items, variantClass) {
+        return items
+          .map((item) => `<span class="tag ${variantClass}">${item}</span>`)
+          .join("");
+      }
+
+      function buildApplicationFilterMarkup(items) {
+        return items
+          .map((item) => `
+            <button class="detail-filter-btn" type="button" data-search-query="${item}">
+              ${toTitleCase(item)}
+            </button>
+          `)
+          .join("");
+      }
+
+      function buildCardMarkup(product) {
+        return `
+          <article class="section-card result-card">
+            <div class="result-grid">
+              <div class="image-panel">
+                <div class="badges-row">
+                  <span class="pill pill-main">${product.category}</span>
+                  <span class="pill pill-soft">Catálogo oficial</span>
+                </div>
+                <img class="catalog-image" src="${product.image}" alt="${product.name}" />
+              </div>
+
+              <div class="result-content">
+                <div class="result-top">
+                  <div>
+                    <div class="category">${product.category}</div>
+                    <h3>${product.name}</h3>
+                    <p>${product.description}</p>
+                  </div>
+                  <button class="primary-btn" type="button" data-open-product="${product.id}">Ver Produto</button>
+                </div>
+
+                <div class="spec-layout">
+                  <div class="spec-block">
+                    <div class="mini-title">Destaques</div>
+                    <div class="spec-grid">
+                      ${buildSpecsMarkup(product.specs.slice(0, 4))}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="why-box">
+                  <p>Aplicações principais: ${product.applications.slice(0, 2).join(" e ")}.</p>
+                  <div class="action-group">
+                    <button class="secondary-btn" type="button" data-open-link="${product.sourceUrl}">Site oficial</button>
+                    <button class="secondary-btn" type="button" data-open-link="${product.catalogUrl}">Catálogo completo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function getRelatedProducts(product) {
+        return products
+          .filter((item) => item.id !== product.id)
+          .map((item) => {
+            let score = 0;
+
+            product.intentTags.forEach((tag) => {
+              if (item.intentTags.includes(tag)) {
+                score += 3;
+              }
+            });
+
+            product.industries.forEach((industry) => {
+              if (item.industries.includes(industry)) {
+                score += 2;
+              }
+            });
+
+            product.applications.forEach((application) => {
+              if (item.applications.includes(application)) {
+                score += 1;
+              }
+            });
+
+            return { item, score };
+          })
+          .filter((entry) => entry.score > 0)
+          .sort((left, right) => right.score - left.score)
+          .slice(0, 3)
+          .map((entry) => entry.item);
+      }
+
+      function buildModalMarkup(product) {
+        const relatedProducts = getRelatedProducts(product);
+
+        return `
+          <div class="detail-hero">
+            <div class="detail-image-panel">
+              <div class="badges-row">
+                <span class="pill pill-main">${product.category}</span>
+                <span class="pill pill-soft">Catálogo SP Comp</span>
+              </div>
+              <img class="catalog-image" src="${product.image}" alt="${product.name}" />
+            </div>
+
+            <div class="detail-content">
+              <div>
+                <div class="category">${product.category}</div>
+                <h2>${product.name}</h2>
+                <p>${product.description}</p>
+              </div>
+
+              <div class="detail-stats">
+                <div class="detail-stat primary">
+                  <small>Linha</small>
+                  <strong>${product.category}</strong>
+                </div>
+                <div class="detail-stat">
+                  <small>Aplicação</small>
+                  <strong style="white-space: nowrap; font-size: 20px;">${toTitleCase(product.applications[0])}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-bottom">
+            <section class="detail-section">
+              <div class="mini-title">Destaques técnicos</div>
+              <div class="detail-specs">
+                ${buildDetailSpecsMarkup(product.specs)}
+              </div>
+            </section>
+
+            <section class="detail-section">
+              <div class="mini-title">Contexto de Aplicação</div>
+              <div class="detail-chip-list">
+                ${buildApplicationFilterMarkup(product.applications)}
+              </div>
+
+              <div class="mini-title" style="margin-top: 20px;">Relacionados</div>
+              <div class="detail-related">
+                ${relatedProducts
+                  .map((relatedProduct) => `
+                    <button type="button" data-open-product="${relatedProduct.id}">
+                      ${relatedProduct.name}
+                    </button>
+                  `)
+                  .join("")}
+              </div>
+            </section>
+          </div>
+
+          <div class="detail-actions">
+            <button class="secondary-btn" type="button" data-open-link="${product.sourceUrl}">Site oficial</button>
+            <button class="secondary-btn" type="button" data-open-link="${product.catalogUrl}">Catálogo completo</button>
+          </div>
+        `;
+      }
+
+      function openProductModal(productId) {
+        const product = productsById.get(productId);
+
+        if (!product || !modalElement || !modalContentElement) {
+          return;
+        }
+
+        modalContentElement.innerHTML = buildModalMarkup(product);
+        modalElement.classList.add("active");
+        modalElement.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProductModal() {
+        if (!modalElement) {
+          return;
+        }
+
+        modalElement.classList.remove("active");
+        modalElement.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function renderProducts(query = "", specificIds = null) {
+        if (!resultsElement || !emptyStateElement) {
+          return;
+        }
+
+        const filteredProducts = Array.isArray(specificIds) && specificIds.length > 0
+          ? getProductsByIds(specificIds)
+          : getFilteredProducts(query);
+
+        if (filteredProducts.length === 0) {
+          resultsElement.innerHTML = "";
+          emptyStateElement.hidden = false;
+          return;
+        }
+
+        emptyStateElement.hidden = true;
+        resultsElement.innerHTML = filteredProducts.map(buildCardMarkup).join("");
+      }
+
+      function renderSuggestions() {
+        if (!suggestionsElement) {
+          return;
+        }
+
+        suggestionsElement.innerHTML = suggestionQueries
+          .map((suggestion) => `
+            <button
+              class="secondary-btn"
+              type="button"
+              data-suggestion="${suggestion.query}"
+              data-suggestion-ids="${suggestion.matchIds.join(",")}"
+            >
+              ${suggestion.label}
+            </button>
+          `)
+          .join("");
+      }
+
+      function scrollToCatalog() {
+        if (catalogSection) {
+          catalogSection.hidden = false;
+          catalogSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function hideCatalog() {
+        if (catalogSection) {
+          catalogSection.hidden = true;
+        }
+      }
+
+      if (navCatalogButton) {
+        navCatalogButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (searchInput) {
+            searchInput.value = "";
+          }
+          renderProducts("");
+          scrollToCatalog();
+        });
+      }
+
+      if (navHomeButton) {
+        navHomeButton.addEventListener("click", () => {
+          closeProductModal();
+          hideCatalog();
+        });
+      }
+
+      if (brandHomeButton) {
+        brandHomeButton.addEventListener("click", () => {
+          closeProductModal();
+          hideCatalog();
+        });
+      }
+
+      if (searchForm && searchInput) {
+        searchForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          renderProducts(searchInput.value);
+          scrollToCatalog();
+        });
+
+        searchInput.addEventListener("input", () => {
+          if (!searchInput.value.trim()) {
+            renderProducts("");
+          }
+        });
+      }
+
+      if (suggestionsElement && searchInput) {
+        suggestionsElement.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-suggestion]");
+
+          if (!button) {
+            return;
+          }
+
+          const query = button.dataset.suggestion || "";
+          const suggestionIds = (button.dataset.suggestionIds || "")
+            .split(",")
+            .map((value) => value.trim())
+            .filter(Boolean);
+          searchInput.value = query;
+          renderProducts(query, suggestionIds);
+          scrollToCatalog();
+        });
+      }
+
+      if (resultsElement && searchInput) {
+        resultsElement.addEventListener("click", (event) => {
+          const openButton = event.target.closest("[data-open-product]");
+          const searchButton = event.target.closest("[data-search-query]");
+          const linkButton = event.target.closest("[data-open-link]");
+
+          if (openButton) {
+            openProductModal(openButton.dataset.openProduct);
+            return;
+          }
+
+          if (linkButton) {
+            window.open(linkButton.dataset.openLink, "_blank", "noopener");
+            return;
+          }
+
+          if (searchButton) {
+            const query = searchButton.dataset.searchQuery || "";
+            searchInput.value = query;
+            renderProducts(query);
+            scrollToCatalog();
+          }
+        });
+      }
+
+      if (modalContentElement) {
+        modalContentElement.addEventListener("click", (event) => {
+          const openButton = event.target.closest("[data-open-product]");
+          const linkButton = event.target.closest("[data-open-link]");
+          const searchButton = event.target.closest("[data-search-query]");
+
+          if (openButton) {
+            openProductModal(openButton.dataset.openProduct);
+            return;
+          }
+
+          if (linkButton) {
+            window.open(linkButton.dataset.openLink, "_blank", "noopener");
+            return;
+          }
+
+          if (searchButton) {
+            const query = searchButton.dataset.searchQuery || "";
+            if (searchInput) {
+              searchInput.value = query;
+            }
+            closeProductModal();
+            renderProducts(query);
+            scrollToCatalog();
+          }
+        });
+      }
+
+      if (closeModalButton) {
+        closeModalButton.addEventListener("click", closeProductModal);
+      }
+
+      if (modalElement) {
+        modalElement.addEventListener("click", (event) => {
+          if (event.target === modalElement) {
+            closeProductModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeProductModal();
+        }
+      });
+
+      renderSuggestions();
+      renderProducts();
+    </script>
+    </script>
+  </body>
+</html>

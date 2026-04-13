@@ -1,0 +1,23 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="480" rx="36" fill="#0C0D11"/>
+  <rect x="26" y="26" width="588" height="428" rx="28" fill="url(#bg)" stroke="url(#stroke)" stroke-width="2"/>
+  <rect x="162" y="118" width="316" height="204" rx="24" fill="#1B332A" stroke="#FF7878" stroke-width="3"/>
+  <path d="M208 178H314V144H418V224H346V266H432" stroke="#D7E2D2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="208" cy="178" r="12" fill="#FF6A6A"/>
+  <circle cx="314" cy="144" r="12" fill="#FF6A6A"/>
+  <circle cx="418" cy="224" r="12" fill="#FF6A6A"/>
+  <circle cx="432" cy="266" r="12" fill="#FF6A6A"/>
+  <text x="60" y="374" fill="#F3F0F1" font-size="34" font-family="Arial, sans-serif" font-weight="700">Placa de Circuito Impresso</text>
+  <text x="60" y="410" fill="#AAB1BD" font-size="18" font-family="Arial, sans-serif">PCI • Integracao • Montagem eletronica</text>
+  <defs>
+    <linearGradient id="bg" x1="62" y1="44" x2="586" y2="434" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4A1018"/>
+      <stop offset="0.5" stop-color="#14161C"/>
+      <stop offset="1" stop-color="#303540"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="46" y1="34" x2="594" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7A7A"/>
+      <stop offset="1" stop-color="#727987"/>
+    </linearGradient>
+  </defs>
+</svg>

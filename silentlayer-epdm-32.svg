@@ -1,0 +1,10 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="44" fill="#EEF3F5"/>
+  <rect x="90" y="100" width="1020" height="700" rx="36" fill="#FFFFFF"/>
+  <rect x="210" y="236" width="780" height="428" rx="28" fill="#16324F"/>
+  <path d="M290 355C336 319 398 319 444 355C490 391 552 391 598 355C644 319 706 319 752 355C798 391 860 391 906 355" stroke="#DCE8EE" stroke-width="18" stroke-linecap="round"/>
+  <path d="M290 463C336 427 398 427 444 463C490 499 552 499 598 463C644 427 706 427 752 463C798 499 860 499 906 463" stroke="#E5A97B" stroke-width="18" stroke-linecap="round"/>
+  <path d="M290 571C336 535 398 535 444 571C490 607 552 607 598 571C644 535 706 535 752 571C798 607 860 607 906 571" stroke="#DCE8EE" stroke-width="18" stroke-linecap="round"/>
+  <text x="122" y="152" fill="#16324F" font-size="44" font-family="Verdana, sans-serif" font-weight="700">SilentLayer EPDM 32</text>
+  <text x="262" y="300" fill="#FFFFFF" font-size="46" font-family="Verdana, sans-serif" font-weight="700">Isolamento termoacustico</text>
+</svg>

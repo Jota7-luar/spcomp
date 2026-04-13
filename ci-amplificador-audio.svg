@@ -1,0 +1,20 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="480" rx="36" fill="#0C0D11"/>
+  <rect x="26" y="26" width="588" height="428" rx="28" fill="url(#bg)" stroke="url(#stroke)" stroke-width="2"/>
+  <path d="M156 244H222L274 178V310L222 244H156Z" fill="#FF6A6A"/>
+  <path d="M348 188C378 204 396 235 396 244C396 253 378 284 348 300" stroke="#A9B0BC" stroke-width="12" stroke-linecap="round"/>
+  <path d="M390 156C436 182 464 229 464 244C464 259 436 306 390 332" stroke="#A9B0BC" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
+  <text x="60" y="374" fill="#F3F0F1" font-size="34" font-family="Arial, sans-serif" font-weight="700">CI para Amplificador de Audio</text>
+  <text x="60" y="410" fill="#AAB1BD" font-size="18" font-family="Arial, sans-serif">Amplificacao • Audio • Integracao</text>
+  <defs>
+    <linearGradient id="bg" x1="62" y1="44" x2="586" y2="434" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C1018"/>
+      <stop offset="0.5" stop-color="#14161C"/>
+      <stop offset="1" stop-color="#2F343E"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="46" y1="34" x2="594" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7A7A"/>
+      <stop offset="1" stop-color="#727987"/>
+    </linearGradient>
+  </defs>
+</svg>
